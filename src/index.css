@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #1c1611;
+    color: #f5efe6;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.game-canvas {
+  touch-action: none;
+  display: block;
+}
+
+/* Subtle handcrafted stone scrollbar for workshop panels */
+.quarry-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.quarry-scroll::-webkit-scrollbar-track {
+  background: rgba(28, 22, 17, 0.4);
+}
+
+.quarry-scroll::-webkit-scrollbar-thumb {
+  background: rgba(180, 142, 92, 0.35);
+  border-radius: 3px;
+}
+
+.quarry-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 155, 67, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
